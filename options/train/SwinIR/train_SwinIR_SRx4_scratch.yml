@@ -19,13 +19,12 @@ datasets:
     io_backend:
       type: lmdb
 
-    gt_size: 96
-    use_flip: true
+    gt_size: 192
+    use_hflip: true
     use_rot: true
     color: n
 
     # data loader
-    use_shuffle: true
     num_worker_per_gpu: 6
     batch_size_per_gpu: 16
     dataset_enlarge_ratio: 1

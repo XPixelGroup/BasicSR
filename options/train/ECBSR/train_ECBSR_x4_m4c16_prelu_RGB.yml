@@ -19,11 +19,10 @@ datasets:
       type: lmdb
 
     gt_size: 256
-    use_flip: true
+    use_hflip: true
     use_rot: true
 
     # data loader
-    use_shuffle: true
     num_worker_per_gpu: 12
     batch_size_per_gpu: 32
     dataset_enlarge_ratio: 10

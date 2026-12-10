@@ -23,11 +23,10 @@ datasets:
     color: n
 
     gt_size: 128
-    use_flip: true
+    use_hflip: true
     use_rot: true
 
     # data loader
-    use_shuffle: true
     num_worker_per_gpu: 6
     batch_size_per_gpu: 16
     dataset_enlarge_ratio: 1
@@ -52,7 +51,7 @@ network_g:
   num_block: 23
 
 network_d:
-  type: VGGStyleDiscriminator128
+  type: VGGStyleDiscriminator
   num_in_ch: 3
   num_feat: 64
 

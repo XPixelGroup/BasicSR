@@ -18,11 +18,10 @@ datasets:
       type: disk
 
     gt_size: 96
-    use_flip: true
+    use_hflip: true
     use_rot: true
 
     # data loader
-    use_shuffle: true
     num_worker_per_gpu: 6
     batch_size_per_gpu: 4
     dataset_enlarge_ratio: 1
