@@ -56,22 +56,19 @@ We use the similar techniques for the following modules. Pay attention to the co
 
 | Module         | File Suffix     | Example        |
 | :------------- | :----------:    | :----------:   |
-| Data           | `_dataset.py`   | `data/paired_image_dataset.py` |
+| Data           | `_dataset.py`   | `basicsr/data/paired_image_dataset.py` |
 | Model          | `_model.py`     | `basicsr/models/sr_model.py` |
 | Archs          | `_arch.py`      | `basicsr/archs/srresnet_arch.py`|
+| Losses         | `_loss.py`      | `basicsr/losses/basic_loss.py` |
 
 Note:
 
 1. The above file suffixes are only used when necessary. Other file names should avoid using the above suffixes.
 1. Note that the class name or function name cannot be repeated.
 
-In addition, we also use `importlib` and `getattr` for `losses` and `metrics`. However, for losses and metrics, the number of files is smaller and the changes are less. So, we do not use the strategy of scanning files.
-For these two modules, after adding new classes or functions, we need to add the corresponding class or function names to `__init__.py`.
+[`basicsr/losses/__init__.py`](../basicsr/losses/__init__.py) imports every module ending in `_loss.py`. Decorate a new loss class with `@LOSS_REGISTRY.register()` so that `build_loss` can find it by the `type` in the configuration. See [`basic_loss.py`](../basicsr/losses/basic_loss.py) for an example.
 
-| Module         | Path     | Modify `__init__.py`        |
-| :------------- | :----------:    | :----------:   |
-| Losses           | `basicsr/models/losses`   | [`basicsr/models/losses/__init__.py`](../basicsr/models/losses/__init__.py) |
-| Metrics          | `basicsr/metrics`     | [`basicsr/metrics/__init__.py`](../basicsr/metrics/__init__.py)|
+Metrics are imported explicitly. Register a new metric with `@METRIC_REGISTRY.register()` and import it in [`basicsr/metrics/__init__.py`](../basicsr/metrics/__init__.py).
 
 ## Conventions
 
@@ -79,9 +76,10 @@ For these two modules, after adding new classes or functions, we need to add the
 
     | Module         | File Suffix     | Example        |
     | :------------- | :----------:    | :----------:   |
-    | Data           | `_dataset.py`   | `data/paired_image_dataset.py` |
+    | Data           | `_dataset.py`   | `basicsr/data/paired_image_dataset.py` |
     | Model          | `_model.py`     | `basicsr/models/sr_model.py` |
     | Archs          | `_arch.py`      | `basicsr/archs/srresnet_arch.py`|
+| Losses         | `_loss.py`      | `basicsr/losses/basic_loss.py` |
 
 1. When logging, the loss items are recommended to start with `l_`, so that all these loss items will be grouped together in tensorboard. For example, in [basicsr/models/srgan_model.py](../basicsr/models/srgan_model.py), we use `l_g_pix`, `l_g_percep`, `l_g_gan`, etc for loss items. In [basicsr/utils/logger.py](../basicsr/utils/logger.py), these items will be grouped together:
 
